@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mid-South Construction Estimator — Memphis & Olive Branch</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0e1a; color: #e8ecf1; min-height: 100vh; padding: 32px 16px; background-image: radial-gradient(circle at 15% 20%, rgba(255,140,40,0.10), transparent 45%), radial-gradient(circle at 85% 80%, rgba(60,180,255,0.06), transparent 45%); }
+  .wrap { max-width: 1320px; margin: 0 auto; }
+  header { text-align: center; padding: 24px 0 28px; border-bottom: 1px solid #1f2740; margin-bottom: 28px; }
+  header h1 { font-size: 38px; font-weight: 700; letter-spacing: -0.5px; background: linear-gradient(90deg, #ff8c28, #ffc56e); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 8px; }
+  header .sub { color: #8a96b0; font-size: 16px; letter-spacing: 0.5px; }
+  header .badge { display: inline-block; margin-top: 14px; padding: 6px 14px; background: rgba(255,140,40,0.12); border: 1px solid rgba(255,140,40,0.4); border-radius: 20px; color: #ffc56e; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid #1f2740; flex-wrap: wrap; }
+  .tabs button { background: transparent; border: none; color: #8a96b0; padding: 12px 18px; font-size: 13px; cursor: pointer; font-family: inherit; border-bottom: 2px solid transparent; font-weight: 600; letter-spacing: 0.4px; }
+  .tabs button.active { color: #ffc56e; border-color: #ff8c28; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .grid { display: grid; grid-template-columns: 380px 1fr; gap: 24px; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+  .panel { background: #111728; border: 1px solid #1f2740; border-radius: 14px; padding: 22px; margin-bottom: 18px; }
+  .panel h2 { font-size: 14px; color: #ffc56e; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1.4px; font-weight: 600; }
+  .panel h3 { font-size: 12px; color: #8a96b0; margin-top: 18px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 600; border-top: 1px solid #1f2740; padding-top: 14px; }
+  label { display: block; font-size: 11px; color: #8a96b0; margin-bottom: 5px; margin-top: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+  select, input[type=number], input[type=text], input[type=email], input[type=tel], textarea { width: 100%; padding: 10px 12px; background: #0a0e1a; border: 1px solid #2a3454; border-radius: 8px; color: #e8ecf1; font-size: 14px; font-family: inherit; }
+  textarea { resize: vertical; min-height: 60px; }
+  select:focus, input:focus, textarea:focus { outline: none; border-color: #ff8c28; }
+  .seg { display: flex; background: #0a0e1a; border: 1px solid #2a3454; border-radius: 8px; padding: 4px; gap: 4px; }
+  .seg button { flex: 1; padding: 8px 6px; background: transparent; border: none; color: #8a96b0; font-size: 12px; cursor: pointer; border-radius: 6px; font-family: inherit; transition: all 0.15s; font-weight: 600; }
+  .seg button.active { background: #ff8c28; color: #0a0e1a; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .slider-row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+  .slider-row .val { color: #ffc56e; font-weight: 700; font-size: 14px; }
+  input[type=range] { width: 100%; accent-color: #ff8c28; }
+  .check { display: flex; align-items: center; gap: 10px; padding: 9px 11px; background: #0a0e1a; border: 1px solid #2a3454; border-radius: 8px; margin-top: 8px; cursor: pointer; transition: all 0.15s; }
+  .check:hover { border-color: #ff8c28; }
+  .check input { width: 16px; height: 16px; accent-color: #ff8c28; }
+  .check .lbl-txt { flex: 1; font-size: 13px; color: #c0c8d8; }
+  .check .price { color: #ffc56e; font-weight: 600; font-size: 12px; }
+  .check.checked { background: rgba(255,140,40,0.06); border-color: #ff8c28; }
+  .result-card { background: linear-gradient(135deg, #1a2238, #111728); border: 1px solid #2a3454; border-radius: 12px; padding: 26px; margin-bottom: 18px; }
+  .result-card .lbl { font-size: 11px; color: #8a96b0; text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 8px; font-weight: 600; }
+  .result-card .val { font-size: 46px; font-weight: 700; color: #ffc56e; letter-spacing: -1px; line-height: 1; }
+  .result-card .range { color: #8a96b0; font-size: 14px; margin-top: 10px; }
+  .result-card .deposit { margin-top: 14px; padding-top: 14px; border-top: 1px solid #2a3454; color: #c0c8d8; font-size: 13px; }
+  .result-card .deposit strong { color: #ffc56e; }
+  .meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+  @media (max-width: 700px) { .meta-grid { grid-template-columns: repeat(2, 1fr); } }
+  .meta { background: #0a0e1a; border: 1px solid #1f2740; border-radius: 10px; padding: 14px; text-align: center; }
+  .meta .k { font-size: 10px; color: #8a96b0; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 600; }
+  .meta .v { font-size: 18px; color: #e8ecf1; font-weight: 600; margin-top: 4px; }
+  .meta .v.season-high { color: #ff8c28; }
+  .meta .v.season-low { color: #6bc4ff; }
+  .row { padding: 11px 0; border-bottom: 1px solid #1f2740; }
+  .row:last-child { border: none; }
+  .row .head { display: flex; justify-content: space-between; align-items: center; }
+  .row .label-text { color: #c0c8d8; font-size: 14px; font-weight: 500; }
+  .row .label-text small { display: block; color: #6b7593; font-size: 11px; margin-top: 2px; font-weight: 400; }
+  .row .pct { color: #ffc56e; font-weight: 700; font-size: 15px; }
+  .row .dollar { color: #8a96b0; font-size: 12px; }
+  .bar { background: #1f2740; height: 6px; border-radius: 3px; margin-top: 8px; overflow: hidden; }
+  .bar > div { background: linear-gradient(90deg, #ff8c28, #ffc56e); height: 100%; transition: width 0.4s; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; color: #ffc56e; font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; padding: 12px 10px; border-bottom: 1px solid #2a3454; font-weight: 600; }
+  td { padding: 12px 10px; border-bottom: 1px solid #1f2740; font-size: 13px; color: #c0c8d8; }
+  tr:hover td { background: rgba(255,140,40,0.04); }
+  .pill { display: inline-block; padding: 3px 9px; border-radius: 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+  .pill.high { background: rgba(255,140,40,0.18); color: #ff8c28; }
+  .pill.mid { background: rgba(255,197,110,0.15); color: #ffc56e; }
+  .pill.low { background: rgba(60,180,255,0.15); color: #6bc4ff; }
+  .pill.draft { background: rgba(139,148,180,0.15); color: #8a96b0; }
+  .pill.sent { background: rgba(60,180,255,0.15); color: #6bc4ff; }
+  .pill.won { background: rgba(80,220,140,0.15); color: #50dc8c; }
+  .pill.lost { background: rgba(255,80,80,0.15); color: #ff5050; }
+  .btn { display: inline-block; padding: 10px 18px; background: linear-gradient(90deg, #ff8c28, #ffc56e); color: #0a0e1a; border: none; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; letter-spacing: 0.4px; text-transform: uppercase; }
+  .btn:hover { opacity: 0.92; }
+  .btn.ghost { background: transparent; color: #ffc56e; border: 1px solid #ff8c28; }
+  .btn.danger { background: transparent; color: #ff5050; border: 1px solid #ff5050; }
+  .btn.small { padding: 6px 12px; font-size: 11px; }
+  .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .lineitem { display: flex; align-items: center; gap: 10px; padding: 10px; background: #0a0e1a; border: 1px solid #1f2740; border-radius: 8px; margin-top: 8px; }
+  .lineitem .li-name { flex: 1; font-size: 13px; color: #c0c8d8; }
+  .lineitem .li-cost { color: #ffc56e; font-weight: 600; font-size: 13px; }
+  .lineitem .li-x { background: transparent; border: none; color: #ff5050; cursor: pointer; font-size: 18px; padding: 0 6px; }
+  .empty { text-align: center; padding: 30px; color: #6b7593; font-size: 13px; font-style: italic; }
+  footer { text-align: center; margin-top: 50px; padding-top: 24px; border-top: 1px solid #1f2740; color: #6b7593; font-size: 12px; line-height: 1.8; }
+  footer .brand { color: #ffc56e; margin-top: 10px; font-weight: 600; }
+  .hide { display: none !important; }
+  .compare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 700px) { .compare-grid { grid-template-columns: 1fr; } }
+  .compare-card { background: #0a0e1a; border: 1px solid #1f2740; border-radius: 10px; padding: 14px; }
+  .compare-card .addr { color: #ffc56e; font-size: 13px; font-weight: 600; }
+  .compare-card .desc { color: #8a96b0; font-size: 11px; margin-top: 4px; }
+  .compare-card .price { color: #e8ecf1; font-size: 18px; font-weight: 700; margin-top: 8px; }
+
+  @media print {
+    body { background: white !important; color: black !important; padding: 20px !important; }
+    .tabs, .panel:not(.print-show), .actions, button, .seg, footer .brand { display: none !important; }
+    .print-only { display: block !important; }
+    .result-card { background: white !important; border: 2px solid #ff8c28 !important; color: black !important; }
+    .result-card .val { color: #ff8c28 !important; }
+    table { color: black !important; }
+    th, td { color: black !important; border-color: #ccc !important; }
+    .panel { background: white !important; border: 1px solid #ccc !important; color: black !important; }
+    h1, h2, h3 { color: #ff8c28 !important; }
+  }
+  .print-only { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Mid-South Construction Estimator</h1>
+    <div class="sub">Memphis, TN · Olive Branch, MS · DeSoto County · Shelby County</div>
+    <div class="badge">Live 2025–2026 Market Data · Pro Quoting Suite</div>
+  </header>
+
+  <div class="print-only" id="printHeader" style="margin-bottom: 20px;">
+    <h2 style="font-size:24px;color:#ff8c28;">PROJECT QUOTE</h2>
+    <div id="printClient" style="margin-top:10px;font-size:14px;"></div>
+    <div style="margin-top:10px;font-size:12px;color:#666;">Quote #<span id="printQuoteId"></span> · Date: <span id="printDate"></span></div>
+  </div>
+
+  <div class="tabs">
+    <button class="active" data-tab="estimator">Estimator</button>
+    <button data-tab="scope">Scope Builder</button>
+    <button data-tab="quote">Quote & Client</button>
+    <button data-tab="history">Quote History</button>
+    <button data-tab="market">Market Data</button>
+  </div>
+
+  <div id="tab-estimator" class="tab-content active">
+    <div class="grid">
+      <div>
+        <div class="panel">
+          <h2>Project Parameters</h2>
+          <label>Service Type</label>
+          <select id="service">
+            <option value="bathroom">Bathroom Remodel</option>
+            <option value="kitchen">Kitchen Remodel</option>
+            <option value="rehab">Whole-Home Rehab (cosmetic / moderate)</option>
+            <option value="gut">Full Gut Renovation</option>
+            <option value="new_memphis">New Home Construction — Memphis TN</option>
+            <option value="new_ob">New Home Construction — Olive Branch MS</option>
+            <option value="roof">Roof Replacement</option>
+            <option value="siding">Siding Installation</option>
+            <option value="flooring">Flooring (whole home)</option>
+            <option value="addition">Home Addition</option>
+            <option value="deck">Deck / Patio Build</option>
+          </select>
+          <div id="sqftWrap">
+            <label>Square Footage</label>
+            <input type="number" id="sqft" value="2000" min="100" max="20000" />
+          </div>
+          <label>Finish Level</label>
+          <div class="seg" id="finishSeg">
+            <button data-v="0.85">Standard</button>
+            <button class="active" data-v="1.0">Mid-Range</button>
+            <button data-v="1.45">Luxury</button>
+          </div>
+          <label>City / Permit Jurisdiction</label>
+          <select id="city">
+            <option value="memphis">Memphis, TN</option>
+            <option value="olivebranch">Olive Branch, MS</option>
+            <option value="southaven">Southaven, MS</option>
+            <option value="hornlake">Horn Lake, MS</option>
+            <option value="germantown">Germantown, TN</option>
+            <option value="collierville">Collierville, TN</option>
+            <option value="bartlett">Bartlett, TN</option>
+          </select>
+
+          <h3>Margin & Risk</h3>
+          <label>GC Markup <span style="float:right;color:#ffc56e;font-weight:700;" id="markupVal">18%</span></label>
+          <input type="range" id="markup" min="10" max="30" value="18" />
+          <label>Contingency <span style="float:right;color:#ffc56e;font-weight:700;" id="contingencyVal">7%</span></label>
+          <input type="range" id="contingency" min="3" max="20" value="7" />
+
+          <h3>Add-Ons</h3>
+          <div id="addonsList"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="result-card">
+          <div class="lbl">Total Estimate</div>
+          <div class="val" id="total">$0</div>
+          <div class="range" id="range">Range: $0 – $0</div>
+          <div class="deposit">
+            Suggested deposit (25%): <strong id="deposit">$0</strong> · Final 10% on completion: <strong id="final10">$0</strong>
+          </div>
+        </div>
+        <div class="meta-grid">
+          <div class="meta"><div class="k">Timeline</div><div class="v" id="timeline">—</div></div>
+          <div class="meta"><div class="k">Permits & Fees</div><div class="v" id="permits">—</div></div>
+          <div class="meta"><div class="k">ROI Potential</div><div class="v" id="roi">—</div></div>
+          <div class="meta"><div class="k">Season Demand</div><div class="v" id="season">—</div></div>
+        </div>
+        <div class="panel">
+          <h2>Where The Money Goes</h2>
+          <div id="breakdownRows"></div>
+        </div>
+        <div class="panel">
+          <h2>Payment Schedule</h2>
+          <div id="paymentSchedule"></div>
+        </div>
+        <div class="panel">
+          <h2>Comparable Recent Projects</h2>
+          <div class="compare-grid" id="compareGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-scope" class="tab-content">
+    <div class="grid">
+      <div>
+        <div class="panel">
+          <h2>Add Line Item to Scope</h2>
+          <p style="color:#8a96b0;font-size:13px;margin-bottom:14px;">Stack multiple services into one full project quote. Useful for whole-home remodels, additions with finish-out, or multi-phase work.</p>
+          <label>Service</label>
+          <select id="lineService"></select>
+          <div id="lineSqftWrap">
+            <label>Square Footage</label>
+            <input type="number" id="lineSqft" value="500" min="50" max="20000" />
+          </div>
+          <label>Finish Level</label>
+          <div class="seg" id="lineFinish">
+            <button data-v="0.85">Standard</button>
+            <button class="active" data-v="1.0">Mid-Range</button>
+            <button data-v="1.45">Luxury</button>
+          </div>
+          <label>Custom Label (optional)</label>
+          <input type="text" id="lineLabel" placeholder="e.g. Master Bath - Phase 1" />
+          <div class="actions">
+            <button class="btn" onclick="addLineItem()">Add to Scope</button>
+            <button class="btn ghost" onclick="clearLineItems()">Clear All</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="panel">
+          <h2>Project Scope</h2>
+          <div id="lineItemsList"><div class="empty">No line items yet. Add services from the left to build a multi-component quote.</div></div>
+        </div>
+        <div class="result-card">
+          <div class="lbl">Scope Total</div>
+          <div class="val" id="scopeTotal">$0</div>
+          <div class="range" id="scopeBreak">No items added</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-quote" class="tab-content">
+    <div class="grid">
+      <div>
+        <div class="panel">
+          <h2>Client Information</h2>
+          <label>Client Name</label>
+          <input type="text" id="clientName" placeholder="John & Jane Smith" />
+          <label>Property Address</label>
+          <input type="text" id="clientAddr" placeholder="1234 Main St, Memphis TN 38103" />
+          <div class="row2">
+            <div><label>Phone</label><input type="tel" id="clientPhone" placeholder="(901) 555-0100" /></div>
+            <div><label>Email</label><input type="email" id="clientEmail" placeholder="client@email.com" /></div>
+          </div>
+          <label>Project Notes</label>
+          <textarea id="clientNotes" placeholder="Walk-in shower, quartz counters, keep existing tile, etc."></textarea>
+          <h3>Quote Settings</h3>
+          <label>Quote Valid For (days)</label>
+          <input type="number" id="quoteValid" value="30" min="7" max="180" />
+          <label>Status</label>
+          <div class="seg" id="statusSeg">
+            <button class="active" data-v="draft">Draft</button>
+            <button data-v="sent">Sent</button>
+            <button data-v="won">Won</button>
+            <button data-v="lost">Lost</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="panel">
+          <h2>Quote Summary</h2>
+          <div id="quoteSummary"></div>
+          <div class="actions">
+            <button class="btn" onclick="saveQuote()">Save Quote</button>
+            <button class="btn ghost" onclick="window.print()">Print / PDF</button>
+            <button class="btn ghost" onclick="emailQuote()">Email Quote</button>
+            <button class="btn ghost" onclick="newQuote()">New Quote</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Terms & Conditions</h2>
+          <div style="color:#c0c8d8;font-size:13px;line-height:1.7;">
+            • Estimate valid for <span id="validDays">30</span> days from quote date.<br/>
+            • 25% deposit required to schedule and order materials.<br/>
+            • Progress payments per milestone schedule.<br/>
+            • Final 10% due upon punch-list completion and customer walkthrough.<br/>
+            • Change orders documented and signed before execution.<br/>
+            • Permits, inspections, and applicable taxes included where noted.<br/>
+            • One-year workmanship warranty on all labor.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-history" class="tab-content">
+    <div class="panel">
+      <h2>Saved Quotes</h2>
+      <div id="historyList"><div class="empty">No saved quotes yet. Build an estimate and save it from the Quote tab.</div></div>
+    </div>
+    <div class="panel">
+      <h2>Pipeline Summary</h2>
+      <div class="meta-grid">
+        <div class="meta"><div class="k">Total Pipeline</div><div class="v" id="pipeTotal">$0</div></div>
+        <div class="meta"><div class="k">Won This Period</div><div class="v" id="pipeWon">$0</div></div>
+        <div class="meta"><div class="k">Open Quotes</div><div class="v" id="pipeOpen">0</div></div>
+        <div class="meta"><div class="k">Win Rate</div><div class="v" id="pipeRate">—</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-market" class="tab-content">
+    <div class="panel">
+      <h2>Mid-South Market Snapshot</h2>
+      <table>
+        <thead><tr><th>Service</th><th>Low</th><th>Typical</th><th>High</th><th>Timeline</th><th>Demand</th></tr></thead>
+        <tbody id="marketBody"></tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>Permit Fees by Jurisdiction</h2>
+      <table>
+        <thead><tr><th>City</th><th>Building Permit</th><th>Plan Review</th><th>Inspection Trips</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Memphis, TN</strong></td><td>$60 base + $0.32/sqft</td><td>$75</td><td>$50 each</td><td>Code Enforcement, 6465 Mullins Station</td></tr>
+          <tr><td><strong>Olive Branch, MS</strong></td><td>$50 base + $0.20/sqft</td><td>$50</td><td>Included</td><td>City Hall, 9200 Pigeon Roost</td></tr>
+          <tr><td><strong>Southaven, MS</strong></td><td>$60 base + $0.22/sqft</td><td>$60</td><td>$40 each</td><td>Building Dept, 8710 Northwest Dr</td></tr>
+          <tr><td><strong>Horn Lake, MS</strong></td><td>$45 base + $0.18/sqft</td><td>$40</td><td>Included</td><td>City Hall, 3101 Goodman Rd</td></tr>
+          <tr><td><strong>Germantown, TN</strong></td><td>$80 base + $0.40/sqft</td><td>$100</td><td>$60 each</td><td>Strict design review</td></tr>
+          <tr><td><strong>Collierville, TN</strong></td><td>$75 base + $0.38/sqft</td><td>$95</td><td>$55 each</td><td>HOA approval often required</td></tr>
+          <tr><td><strong>Bartlett, TN</strong></td><td>$65 base + $0.30/sqft</td><td>$70</td><td>$45 each</td><td>Standard turnaround 5–7 days</td></tr>
+        </tbody>
+      </table>
+      <p style="color:#6b7593;font-size:11px;margin-top:12px;font-style:italic;">Permit estimates are typical ranges — confirm exact fees with each jurisdiction's building department.</p>
+    </div>
+  </div>
+
+  <footer>
+    Data sources: ProjectCostAtlas (2025), Houzeo Memphis Build Report (2025), HomeGuide National Renovation Index (2026), reAlpha TN Build Study (2025), Renovetted Memphis Kitchen Cost (2026).<br />
+    Estimates are directional. Actual quotes require on-site assessment.
+    <div class="brand">Built by Solvara · Mid-South Edition · v2.0 Pro</div>
+  </footer>
+</div>
+<script>
+const SERVICES = {
+  bathroom:    { name:"Bathroom Remodel", mode:"fixed", typical:12920, low:5650, high:28260, weeks:[3,6], demand:"high", season:{ high:[3,4,5,9,10], low:[12,1] }, materialsPct:0.42, laborPct:0.40 },
+  kitchen:     { name:"Kitchen Remodel", mode:"fixed", typical:33250, low:14250, high:71250, weeks:[6,12], demand:"high", season:{ high:[2,3,4,9,10], low:[11,12] }, materialsPct:0.48, laborPct:0.32 },
+  rehab:       { name:"Whole-Home Rehab", mode:"sqft", rate:35, low:15, high:60, weeks:[8,16], demand:"mid", season:{ high:[3,4,5,6], low:[12,1,2] }, materialsPct:0.45, laborPct:0.35 },
+  gut:         { name:"Full Gut Renovation", mode:"sqft", rate:105, low:60, high:150, weeks:[16,28], demand:"low", season:{ high:[3,4,5], low:[11,12,1] }, materialsPct:0.48, laborPct:0.34 },
+  new_memphis: { name:"New Construction (Memphis TN)", mode:"sqft", rate:147, low:108, high:200, months:[9,12], demand:"mid", season:{ high:[2,3,4,5], low:[11,12,1] }, materialsPct:0.45, laborPct:0.35 },
+  new_ob:      { name:"New Construction (Olive Branch MS)", mode:"sqft", rate:175, low:140, high:240, months:[9,12], demand:"high", season:{ high:[2,3,4,5,9], low:[11,12,1] }, materialsPct:0.45, laborPct:0.35 },
+  roof:        { name:"Roof Replacement", mode:"fixed", typical:13500, low:8000, high:22000, days:[1,3], demand:"high", season:{ high:[4,5,6,7,8,9], low:[12,1,2] }, materialsPct:0.55, laborPct:0.30 },
+  siding:      { name:"Siding Installation", mode:"fixed", typical:15000, low:9000, high:25000, weeks:[1,2], demand:"mid", season:{ high:[3,4,5,9,10], low:[12,1,2] }, materialsPct:0.50, laborPct:0.32 },
+  flooring:    { name:"Flooring (whole home)", mode:"sqft", rate:9, low:4, high:15, weeks:[1,3], demand:"high", season:{ high:[1,2,3,4,9,10], low:[7,8] }, materialsPct:0.55, laborPct:0.30 },
+  addition:    { name:"Home Addition", mode:"sqft", rate:185, low:125, high:250, months:[4,8], demand:"mid", season:{ high:[3,4,5,6], low:[11,12,1] }, materialsPct:0.45, laborPct:0.35 },
+  deck:        { name:"Deck / Patio Build", mode:"fixed", typical:12000, low:5000, high:25000, weeks:[1,3], demand:"mid", season:{ high:[3,4,5,6,7,8], low:[11,12,1] }, materialsPct:0.50, laborPct:0.35 }
+};
+
+const CITY_MULT = { memphis:1.0, olivebranch:1.08, southaven:1.06, hornlake:1.04, germantown:1.18, collierville:1.20, bartlett:1.05 };
+const CITY_PERMIT_BASE = { memphis:60, olivebranch:50, southaven:60, hornlake:45, germantown:80, collierville:75, bartlett:65 };
+const CITY_PERMIT_RATE = { memphis:0.32, olivebranch:0.20, southaven:0.22, hornlake:0.18, germantown:0.40, collierville:0.38, bartlett:0.30 };
+
+const ADDONS = [
+  { id:"plumbing", label:"Plumbing rough-in / relocation", cost:3500 },
+  { id:"electrical", label:"Electrical panel upgrade (200A)", cost:2800 },
+  { id:"hvac", label:"HVAC modification / new ductwork", cost:4200 },
+  { id:"structural", label:"Load-bearing wall removal + beam", cost:5500 },
+  { id:"demo", label:"Demolition & haul-away", cost:1800 },
+  { id:"design", label:"Design fees / architectural drawings", cost:2500 },
+  { id:"foundation", label:"Foundation repair / leveling", cost:6500 },
+  { id:"asbestos", label:"Asbestos / lead testing & abatement", cost:3200 }
+];
+
+const COMPARABLES = {
+  bathroom: [
+    { addr:"East Memphis · 38117", desc:"Hall bath full remodel, mid-range, walk-in shower", price:13800 },
+    { addr:"Olive Branch · 38654", desc:"Master bath gut + custom vanity", price:24500 },
+    { addr:"Germantown · 38138", desc:"Powder room refresh, luxury fixtures", price:9200 }
+  ],
+  kitchen: [
+    { addr:"Cordova · 38018", desc:"Mid-range kitchen, quartz, new appliances", price:34200 },
+    { addr:"Olive Branch · 38654", desc:"Open-concept gut + island", price:58000 },
+    { addr:"Collierville · 38017", desc:"Luxury kitchen, custom cabinets", price:72500 }
+  ],
+  rehab: [
+    { addr:"Midtown Memphis · 38104", desc:"1,800 sqft cosmetic refresh", price:62000 },
+    { addr:"Hernando · 38632", desc:"2,200 sqft moderate rehab", price:84000 },
+    { addr:"Bartlett · 38134", desc:"1,600 sqft full cosmetic", price:55000 }
+  ],
+  gut: [
+    { addr:"Downtown Memphis · 38103", desc:"1,400 sqft loft full gut", price:185000 },
+    { addr:"Southaven · 38671", desc:"2,000 sqft farmhouse rebuild", price:225000 },
+    { addr:"Germantown · 38139", desc:"2,400 sqft luxury gut", price:340000 }
+  ],
+  new_memphis: [
+    { addr:"East Memphis · 38120", desc:"2,200 sqft custom build", price:340000 },
+    { addr:"Bartlett · 38133", desc:"2,800 sqft new construction", price:418000 },
+    { addr:"Cordova · 38018", desc:"2,400 sqft spec home", price:355000 }
+  ],
+  new_ob: [
+    { addr:"Olive Branch · 38654", desc:"2,500 sqft custom, mid finish", price:475000 },
+    { addr:"Olive Branch · 38654", desc:"3,200 sqft luxury build", price:780000 },
+    { addr:"Hernando · 38632", desc:"2,800 sqft modern farmhouse", price:560000 }
+  ],
+  roof: [
+    { addr:"East Memphis · 38119", desc:"Architectural shingle, 2,400 sqft", price:14200 },
+    { addr:"Olive Branch · 38654", desc:"Metal roof replacement", price:28500 },
+    { addr:"Bartlett · 38134", desc:"3-tab to architectural upgrade", price:11800 }
+  ],
+  siding: [
+    { addr:"Cordova · 38016", desc:"Hardie board, 2,000 sqft home", price:18500 },
+    { addr:"Southaven · 38671", desc:"Vinyl replacement, full wrap", price:11200 },
+    { addr:"Germantown · 38138", desc:"Hardie + stone accent", price:24800 }
+  ],
+  flooring: [
+    { addr:"Midtown Memphis · 38104", desc:"LVP throughout, 1,800 sqft", price:11500 },
+    { addr:"Olive Branch · 38654", desc:"Hardwood, 2,400 sqft", price:24500 },
+    { addr:"Collierville · 38017", desc:"Engineered hardwood, 2,800 sqft", price:32000 }
+  ],
+  addition: [
+    { addr:"East Memphis · 38117", desc:"400 sqft master suite addition", price:78000 },
+    { addr:"Bartlett · 38134", desc:"600 sqft family room + bath", price:124000 },
+    { addr:"Olive Branch · 38654", desc:"800 sqft second-story addition", price:175000 }
+  ],
+  deck: [
+    { addr:"Cordova · 38018", desc:"16x20 composite deck", price:14500 },
+    { addr:"Southaven · 38671", desc:"24x16 covered patio", price:22000 },
+    { addr:"Bartlett · 38134", desc:"12x14 pressure-treated", price:6800 }
+  ]
+};
+
+const BREAKDOWN_BASE = [
+  { key:"materials", label:"Materials", note:"lumber, fixtures, finishes" },
+  { key:"labor", label:"Labor", note:"trades, crew wages" },
+  { key:"gc", label:"GC Markup", note:"project management & overhead" },
+  { key:"design", label:"Design / Architecture", note:"plans, drafting, engineering" },
+  { key:"permits", label:"Permits & Inspections", note:"county & municipal fees" },
+  { key:"contingency", label:"Contingency", note:"unforeseen scope & overruns" }
+];
+
+let state = { service:"bathroom", sqft:2000, finish:1.0, city:"memphis", markup:0.18, contingency:0.07, addons:{}, lineItems:[], client:{}, status:"draft", validDays:30, currentQuoteId:null };
+
+function fmt(n){ return "$" + Math.round(n).toLocaleString(); }
+function timelineStr(s){
+  if (s.days) return s.days[0]+"–"+s.days[1]+" days";
+  if (s.weeks) return s.weeks[0]+"–"+s.weeks[1]+" weeks";
+  if (s.months) return s.months[0]+"–"+s.months[1]+" months";
+  return "—";
+}
+function seasonNow(s){
+  const m = new Date().getMonth() + 1;
+  if (s.season.high.includes(m)) return { txt:"HIGH SEASON", cls:"season-high" };
+  if (s.season.low.includes(m)) return { txt:"LOW SEASON", cls:"season-low" };
+  return { txt:"Steady", cls:"" };
+}
+function permitFee(city, total){
+  const base = CITY_PERMIT_BASE[city] || 60;
+  return Math.round(base + total * (CITY_PERMIT_RATE[city] || 0.30) / 100);
+}
+function compute(){
+  const s = SERVICES[state.service];
+  let base = (s.mode === "sqft") ? s.rate * state.sqft : s.typical;
+  base = base * state.finish * (CITY_MULT[state.city] || 1.0);
+  let addonTotal = 0;
+  ADDONS.forEach(a => { if (state.addons[a.id]) addonTotal += a.cost; });
+  const subtotal = base + addonTotal;
+  const gcAmt = subtotal * state.markup;
+  const contingencyAmt = subtotal * state.contingency;
+  const permits = permitFee(state.city, subtotal);
+  const total = subtotal + gcAmt + contingencyAmt + permits;
+  const low = total * 0.85;
+  const high = total * 1.25;
+  return { total, low, high, s, base, addonTotal, gcAmt, contingencyAmt, permits, subtotal };
+}
+function render(){
+  const r = compute();
+  const { total, low, high, s, base, addonTotal, gcAmt, contingencyAmt, permits } = r;
+  document.getElementById("total").textContent = fmt(total);
+  document.getElementById("range").textContent = "Range: " + fmt(low) + " – " + fmt(high);
+  document.getElementById("deposit").textContent = fmt(total * 0.25);
+  document.getElementById("final10").textContent = fmt(total * 0.10);
+  document.getElementById("timeline").textContent = timelineStr(s);
+  document.getElementById("permits").textContent = fmt(permits);
+  const roiMap = { bathroom:"60–70%", kitchen:"70–80%", rehab:"55–70%", gut:"50–65%", new_memphis:"100%+", new_ob:"100%+", roof:"60–68%", siding:"75–82%", flooring:"70–80%", addition:"55–65%", deck:"50–65%" };
+  document.getElementById("roi").textContent = roiMap[state.service] || "—";
+  const season = seasonNow(s);
+  const seasonEl = document.getElementById("season");
+  seasonEl.textContent = season.txt;
+  seasonEl.className = "v " + season.cls;
+  document.getElementById("sqftWrap").classList.toggle("hide", s.mode !== "sqft");
+
+  // Breakdown — derive amounts from total
+  const matAmt = base * s.materialsPct;
+  const labAmt = base * s.laborPct;
+  const designAmt = base * 0.05;
+  const otherBaseAmt = base - matAmt - labAmt - designAmt;
+  const bdItems = [
+    { k:"materials", label:"Materials", note:"lumber, fixtures, finishes", amt: matAmt + addonTotal*0.5 },
+    { k:"labor", label:"Labor", note:"trades, crew wages", amt: labAmt + addonTotal*0.4 },
+    { k:"gc", label:"GC Markup ("+(state.markup*100).toFixed(0)+"%)", note:"project management & overhead", amt: gcAmt },
+    { k:"design", label:"Design / Engineering", note:"plans, drafting, structural", amt: designAmt + addonTotal*0.1 },
+    { k:"permits", label:"Permits & Inspections", note:CITY_PERMIT_BASE[state.city]?("$"+CITY_PERMIT_BASE[state.city]+" base + $"+CITY_PERMIT_RATE[state.city]+"/sqft"):"city fees", amt: permits },
+    { k:"contingency", label:"Contingency ("+(state.contingency*100).toFixed(0)+"%)", note:"unforeseen scope & overruns", amt: contingencyAmt },
+    { k:"otherbase", label:"Other Base", note:"misc allocated", amt: Math.max(0, otherBaseAmt) }
+  ].filter(b => b.amt > 1);
+  const bdTotal = bdItems.reduce((a,b)=>a+b.amt,0);
+  const rows = bdItems.map(b => {
+    const pct = (b.amt / bdTotal * 100);
+    const widthPct = Math.min(100, pct * 2.2);
+    return '<div class="row"><div class="head"><div class="label-text">'+b.label+'<small>'+b.note+'</small></div><div style="text-align:right"><div class="pct">'+pct.toFixed(1)+'%</div><div class="dollar">'+fmt(b.amt)+'</div></div></div><div class="bar"><div style="width:'+widthPct+'%"></div></div></div>';
+  }).join("");
+  document.getElementById("breakdownRows").innerHTML = rows;
+
+  // Payment Schedule
+  const sched = [
+    { label:"Deposit (signing)", pct:0.25 },
+    { label:"Materials delivered / demo complete", pct:0.25 },
+    { label:"Rough-in & midpoint inspection", pct:0.25 },
+    { label:"Substantial completion", pct:0.15 },
+    { label:"Punch-list & final walkthrough", pct:0.10 }
+  ];
+  document.getElementById("paymentSchedule").innerHTML = sched.map(p =>
+    '<div class="row"><div class="head"><div class="label-text">'+p.label+'<small>'+(p.pct*100)+'% of total</small></div><div class="pct">'+fmt(total*p.pct)+'</div></div></div>'
+  ).join("");
+
+  // Comparables
+  const comps = COMPARABLES[state.service] || [];
+  document.getElementById("compareGrid").innerHTML = comps.map(c =>
+    '<div class="compare-card"><div class="addr">'+c.addr+'</div><div class="desc">'+c.desc+'</div><div class="price">'+fmt(c.price)+'</div></div>'
+  ).join("");
+
+  renderQuoteSummary(r);
+}
+function renderAddons(){
+  document.getElementById("addonsList").innerHTML = ADDONS.map(a =>
+    '<div class="check'+(state.addons[a.id]?' checked':'')+'" onclick="toggleAddon(\''+a.id+'\')"><input type="checkbox" '+(state.addons[a.id]?'checked':'')+' onclick="event.stopPropagation()" onchange="toggleAddon(\''+a.id+'\')" /><div class="lbl-txt">'+a.label+'</div><div class="price">+'+fmt(a.cost)+'</div></div>'
+  ).join("");
+}
+function toggleAddon(id){ state.addons[id] = !state.addons[id]; renderAddons(); render(); }
+function renderMarket(){
+  const body = document.getElementById("marketBody");
+  body.innerHTML = Object.entries(SERVICES).map(([k,s]) => {
+    let lowStr, typStr, highStr;
+    if (s.mode === "sqft") { lowStr = "$"+s.low+"/sqft"; typStr = "$"+s.rate+"/sqft"; highStr = "$"+s.high+"/sqft"; }
+    else { lowStr = fmt(s.low); typStr = fmt(s.typical); highStr = fmt(s.high); }
+    return '<tr><td><strong>'+s.name+'</strong></td><td>'+lowStr+'</td><td style="color:#ffc56e;font-weight:600">'+typStr+'</td><td>'+highStr+'</td><td>'+timelineStr(s)+'</td><td><span class="pill '+s.demand+'">'+s.demand+'</span></td></tr>';
+  }).join("");
+}
+function renderLineServices(){
+  document.getElementById("lineService").innerHTML = Object.entries(SERVICES).map(([k,s]) =>
+    '<option value="'+k+'">'+s.name+'</option>'
+  ).join("");
+}
+function computeLineItem(svc, sqft, finish){
+  const s = SERVICES[svc];
+  let base = (s.mode === "sqft") ? s.rate * sqft : s.typical;
+  base = base * finish * (CITY_MULT[state.city] || 1.0);
+  return base * (1 + state.markup + state.contingency);
+}
+let lineFinishVal = 1.0;
+function addLineItem(){
+  const svc = document.getElementById("lineService").value;
+  const sqft = parseInt(document.getElementById("lineSqft").value) || 500;
+  const lbl = document.getElementById("lineLabel").value || SERVICES[svc].name;
+  const cost = computeLineItem(svc, sqft, lineFinishVal);
+  state.lineItems.push({ id: Date.now(), service:svc, sqft, finish:lineFinishVal, label:lbl, cost });
+  document.getElementById("lineLabel").value = "";
+  renderLineItems();
+}
+function removeLineItem(id){ state.lineItems = state.lineItems.filter(i => i.id !== id); renderLineItems(); }
+function clearLineItems(){ state.lineItems = []; renderLineItems(); }
+function renderLineItems(){
+  const list = document.getElementById("lineItemsList");
+  if (state.lineItems.length === 0){ list.innerHTML = '<div class="empty">No line items yet. Add services from the left to build a multi-component quote.</div>'; document.getElementById("scopeTotal").textContent = "$0"; document.getElementById("scopeBreak").textContent = "No items added"; return; }
+  list.innerHTML = state.lineItems.map(i => '<div class="lineitem"><div class="li-name"><strong>'+i.label+'</strong><br/><small style="color:#6b7593;">'+SERVICES[i.service].name+(SERVICES[i.service].mode==="sqft"?" · "+i.sqft+" sqft":"")+'</small></div><div class="li-cost">'+fmt(i.cost)+'</div><button class="li-x" onclick="removeLineItem('+i.id+')">×</button></div>').join("");
+  const total = state.lineItems.reduce((a,b)=>a+b.cost,0);
+  document.getElementById("scopeTotal").textContent = fmt(total);
+  document.getElementById("scopeBreak").textContent = state.lineItems.length + " line item"+(state.lineItems.length>1?"s":"")+" · "+fmt(total*0.85)+" – "+fmt(total*1.25);
+}
+function renderQuoteSummary(r){
+  const c = state.client;
+  const summary = '<div style="margin-bottom:16px;"><strong style="color:#ffc56e;">'+(c.name||"[Client Name]")+'</strong><br/><span style="color:#8a96b0;font-size:13px;">'+(c.addr||"[Property Address]")+'</span><br/><span style="color:#8a96b0;font-size:13px;">'+(c.phone||"")+(c.phone&&c.email?" · ":"")+(c.email||"")+'</span></div><div style="border-top:1px solid #1f2740;padding-top:14px;"><div class="row"><div class="head"><div class="label-text">'+SERVICES[state.service].name+(SERVICES[state.service].mode==="sqft"?" · "+state.sqft+" sqft":"")+'</div><div class="pct">'+fmt(r.base)+'</div></div></div>'+(r.addonTotal>0?'<div class="row"><div class="head"><div class="label-text">Add-Ons</div><div class="pct">'+fmt(r.addonTotal)+'</div></div></div>':'')+'<div class="row"><div class="head"><div class="label-text">GC Markup ('+(state.markup*100).toFixed(0)+'%)</div><div class="pct">'+fmt(r.gcAmt)+'</div></div></div><div class="row"><div class="head"><div class="label-text">Contingency ('+(state.contingency*100).toFixed(0)+'%)</div><div class="pct">'+fmt(r.contingencyAmt)+'</div></div></div><div class="row"><div class="head"><div class="label-text">Permits & Inspections</div><div class="pct">'+fmt(r.permits)+'</div></div></div><div class="row" style="margin-top:10px;border-top:2px solid #ff8c28;padding-top:14px;"><div class="head"><div class="label-text" style="font-size:16px;color:#ffc56e;font-weight:700;">PROJECT TOTAL</div><div style="font-size:24px;color:#ffc56e;font-weight:700;">'+fmt(r.total)+'</div></div></div>'+(c.notes?'<div style="margin-top:14px;padding:12px;background:#0a0e1a;border-radius:8px;color:#c0c8d8;font-size:13px;"><strong style="color:#ffc56e;">Notes:</strong><br/>'+c.notes+'</div>':'')+'</div>';
+  document.getElementById("quoteSummary").innerHTML = summary;
+  document.getElementById("validDays").textContent = state.validDays;
+}
+function saveQuote(){
+  if (!state.client.name){ alert("Please enter a client name on the Quote tab first."); return; }
+  const r = compute();
+  const id = state.currentQuoteId || ("Q-" + Date.now().toString(36).toUpperCase());
+  const quote = { id, date: new Date().toISOString(), client: {...state.client}, service: state.service, sqft: state.sqft, finish: state.finish, city: state.city, addons: {...state.addons}, markup: state.markup, contingency: state.contingency, status: state.status, total: r.total, validDays: state.validDays };
+  let quotes = JSON.parse(localStorage.getItem("midsouth_quotes") || "[]");
+  quotes = quotes.filter(q => q.id !== id);
+  quotes.push(quote);
+  localStorage.setItem("midsouth_quotes", JSON.stringify(quotes));
+  state.currentQuoteId = id;
+  alert("Quote " + id + " saved for " + state.client.name + ".");
+  renderHistory();
+}
+function loadQuote(id){
+  const quotes = JSON.parse(localStorage.getItem("midsouth_quotes") || "[]");
+  const q = quotes.find(x => x.id === id);
+  if (!q) return;
+  state.currentQuoteId = q.id;
+  state.client = q.client;
+  state.service = q.service;
+  state.sqft = q.sqft;
+  state.finish = q.finish;
+  state.city = q.city;
+  state.addons = q.addons;
+  state.markup = q.markup;
+  state.contingency = q.contingency;
+  state.status = q.status;
+  state.validDays = q.validDays;
+  document.getElementById("clientName").value = q.client.name || "";
+  document.getElementById("clientAddr").value = q.client.addr || "";
+  document.getElementById("clientPhone").value = q.client.phone || "";
+  document.getElementById("clientEmail").value = q.client.email || "";
+  document.getElementById("clientNotes").value = q.client.notes || "";
+  document.getElementById("service").value = q.service;
+  document.getElementById("sqft").value = q.sqft;
+  document.getElementById("city").value = q.city;
+  document.getElementById("markup").value = q.markup * 100;
+  document.getElementById("markupVal").textContent = (q.markup*100).toFixed(0) + "%";
+  document.getElementById("contingency").value = q.contingency * 100;
+  document.getElementById("contingencyVal").textContent = (q.contingency*100).toFixed(0) + "%";
+  document.getElementById("quoteValid").value = q.validDays;
+  document.querySelectorAll("#finishSeg button").forEach(b => { b.classList.toggle("active", parseFloat(b.dataset.v) === q.finish); });
+  document.querySelectorAll("#statusSeg button").forEach(b => { b.classList.toggle("active", b.dataset.v === q.status); });
+  renderAddons(); render();
+  switchTab("estimator");
+}
+function deleteQuote(id){
+  if (!confirm("Delete quote " + id + "?")) return;
+  let quotes = JSON.parse(localStorage.getItem("midsouth_quotes") || "[]");
+  quotes = quotes.filter(q => q.id !== id);
+  localStorage.setItem("midsouth_quotes", JSON.stringify(quotes));
+  renderHistory();
+}
+function newQuote(){
+  state.currentQuoteId = null;
+  state.client = {};
+  ["clientName","clientAddr","clientPhone","clientEmail","clientNotes"].forEach(id => document.getElementById(id).value = "");
+  alert("New quote started. Fill in client info and configure the estimate.");
+}
+function emailQuote(){
+  if (!state.client.email){ alert("Add a client email first."); return; }
+  const r = compute();
+  const subj = encodeURIComponent("Construction Quote — " + SERVICES[state.service].name);
+  const body = encodeURIComponent("Hi " + (state.client.name||"there") + ",\n\nThank you for the opportunity to quote your project. Below is a summary:\n\nProject: " + SERVICES[state.service].name + "\nProperty: " + (state.client.addr||"") + "\n\nProject Total: " + fmt(r.total) + "\nEstimated Range: " + fmt(r.low) + " – " + fmt(r.high) + "\nTimeline: " + timelineStr(SERVICES[state.service]) + "\nDeposit (25%): " + fmt(r.total*0.25) + "\n\nThis quote is valid for " + state.validDays + " days. Reply or call to schedule a site visit.\n\nThank you,\n[Your Name]");
+  window.location.href = "mailto:"+state.client.email+"?subject="+subj+"&body="+body;
+}
+function renderHistory(){
+  const quotes = JSON.parse(localStorage.getItem("midsouth_quotes") || "[]");
+  const list = document.getElementById("historyList");
+  if (quotes.length === 0){ list.innerHTML = '<div class="empty">No saved quotes yet. Build an estimate and save it from the Quote tab.</div>'; document.getElementById("pipeTotal").textContent="$0"; document.getElementById("pipeWon").textContent="$0"; document.getElementById("pipeOpen").textContent="0"; document.getElementById("pipeRate").textContent="—"; return; }
+  list.innerHTML = '<table><thead><tr><th>Quote #</th><th>Client</th><th>Service</th><th>Total</th><th>Status</th><th>Date</th><th></th></tr></thead><tbody>' + quotes.sort((a,b)=>b.date.localeCompare(a.date)).map(q => '<tr><td><strong>'+q.id+'</strong></td><td>'+q.client.name+'</td><td>'+SERVICES[q.service].name+'</td><td style="color:#ffc56e;font-weight:600;">'+fmt(q.total)+'</td><td><span class="pill '+q.status+'">'+q.status+'</span></td><td>'+new Date(q.date).toLocaleDateString()+'</td><td><button class="btn small ghost" onclick="loadQuote(\''+q.id+'\')">Open</button> <button class="btn small danger" onclick="deleteQuote(\''+q.id+'\')">×</button></td></tr>').join("") + '</tbody></table>';
+  const total = quotes.reduce((a,b)=>a+b.total,0);
+  const won = quotes.filter(q=>q.status==="won").reduce((a,b)=>a+b.total,0);
+  const open = quotes.filter(q=>q.status==="draft"||q.status==="sent").length;
+  const decided = quotes.filter(q=>q.status==="won"||q.status==="lost").length;
+  const winRate = decided > 0 ? Math.round(quotes.filter(q=>q.status==="won").length / decided * 100) + "%" : "—";
+  document.getElementById("pipeTotal").textContent = fmt(total);
+  document.getElementById("pipeWon").textContent = fmt(won);
+  document.getElementById("pipeOpen").textContent = open;
+  document.getElementById("pipeRate").textContent = winRate;
+}
+function switchTab(name){
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  document.querySelectorAll(".tab-content").forEach(c => c.classList.toggle("active", c.id === "tab-"+name));
+  if (name === "history") renderHistory();
+}
+document.getElementById("service").addEventListener("change", e => { state.service = e.target.value; render(); });
+document.getElementById("sqft").addEventListener("input", e => { state.sqft = Math.max(100, parseInt(e.target.value)||2000); render(); });
+document.getElementById("city").addEventListener("change", e => { state.city = e.target.value; render(); });
+document.getElementById("markup").addEventListener("input", e => { state.markup = parseInt(e.target.value)/100; document.getElementById("markupVal").textContent = e.target.value + "%"; render(); });
+document.getElementById("contingency").addEventListener("input", e => { state.contingency = parseInt(e.target.value)/100; document.getElementById("contingencyVal").textContent = e.target.value + "%"; render(); });
+document.getElementById("quoteValid").addEventListener("input", e => { state.validDays = parseInt(e.target.value)||30; render(); });
+["clientName","clientAddr","clientPhone","clientEmail","clientNotes"].forEach(id => {
+  document.getElementById(id).addEventListener("input", e => {
+    const key = id.replace("client","").toLowerCase();
+    state.client[key] = e.target.value;
+    render();
+  });
+});
+document.getElementById("lineSqft").addEventListener("input", e => { document.getElementById("lineSqftWrap").classList.toggle("hide", SERVICES[document.getElementById("lineService").value].mode !== "sqft"); });
+document.getElementById("lineService").addEventListener("change", e => { document.getElementById("lineSqftWrap").classList.toggle("hide", SERVICES[e.target.value].mode !== "sqft"); });
+function wireSeg(id, key, isLine){
+  const seg = document.getElementById(id);
+  seg.querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => {
+      seg.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      if (isLine === "lineFinish") lineFinishVal = parseFloat(b.dataset.v);
+      else if (isLine === "status") state.status = b.dataset.v;
+      else { state[key] = parseFloat(b.dataset.v); render(); }
+    });
+  });
+}
+wireSeg("finishSeg", "finish");
+wireSeg("lineFinish", null, "lineFinish");
+wireSeg("statusSeg", null, "status");
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+renderAddons(); renderMarket(); renderLineServices(); render(); renderHistory();
+</script>
+</body>
+</html>
